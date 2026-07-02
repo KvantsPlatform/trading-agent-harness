@@ -1,0 +1,151 @@
+{
+  "_note": "Interpreter goldens. Each entry: a Pine v6 snippet plus a per-bar input stream and expected value at the last bar. The test wires a CustomNodeInterpreter, walks the stream, and asserts the final value within tolerance.",
+  "entries": [
+    {
+      "id": "constant_scalar",
+      "snippet": "out = 42\n",
+      "inputs": [],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [{}, {}, {}],
+      "expected_at_last_bar": 42,
+      "tolerance": 0
+    },
+    {
+      "id": "sma_period3_last",
+      "snippet": "out = ta.sma(close, 3)\n",
+      "inputs": [{"name": "close", "type": "ohlcv"}],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"close": 10.0},
+        {"close": 12.0},
+        {"close": 14.0},
+        {"close": 16.0},
+        {"close": 18.0}
+      ],
+      "expected_at_last_bar": 16.0,
+      "tolerance": 1e-9
+    },
+    {
+      "id": "hl_midpoint",
+      "snippet": "out = (high + low) / 2\n",
+      "inputs": [
+        {"name": "high", "type": "ohlcv"},
+        {"name": "low", "type": "ohlcv"}
+      ],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"high": 10.0, "low": 8.0},
+        {"high": 12.0, "low": 10.0},
+        {"high": 14.0, "low": 11.0}
+      ],
+      "expected_at_last_bar": 12.5,
+      "tolerance": 1e-9
+    },
+    {
+      "id": "close_gt_open",
+      "snippet": "out = close > open\n",
+      "inputs": [
+        {"name": "close", "type": "ohlcv"},
+        {"name": "open", "type": "ohlcv"}
+      ],
+      "outputs": [{"name": "out", "type": "boolean"}],
+      "bars": [
+        {"close": 11.0, "open": 10.0},
+        {"close": 9.0, "open": 10.0},
+        {"close": 15.0, "open": 12.0}
+      ],
+      "expected_at_last_bar": true,
+      "tolerance": 0
+    },
+    {
+      "id": "unary_neg",
+      "snippet": "out = -close\n",
+      "inputs": [{"name": "close", "type": "ohlcv"}],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"close": 5.0},
+        {"close": 10.0},
+        {"close": 7.0}
+      ],
+      "expected_at_last_bar": -7.0,
+      "tolerance": 1e-9
+    },
+    {
+      "id": "ternary_branch",
+      "snippet": "out = close > open ? 1.0 : -1.0\n",
+      "inputs": [
+        {"name": "close", "type": "ohlcv"},
+        {"name": "open", "type": "ohlcv"}
+      ],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"close": 11.0, "open": 10.0},
+        {"close": 9.0, "open": 10.0},
+        {"close": 15.0, "open": 12.0}
+      ],
+      "expected_at_last_bar": 1.0,
+      "tolerance": 1e-9
+    },
+    {
+      "id": "series_index_diff",
+      "snippet": "out = close - close[1]\n",
+      "inputs": [{"name": "close", "type": "ohlcv"}],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"close": 10.0},
+        {"close": 12.0},
+        {"close": 14.0},
+        {"close": 11.0},
+        {"close": 13.0}
+      ],
+      "expected_at_last_bar": 2.0,
+      "tolerance": 1e-9
+    },
+    {
+      "id": "and_gate_bool",
+      "snippet": "out = (close > open) and (high > low)\n",
+      "inputs": [
+        {"name": "close", "type": "ohlcv"},
+        {"name": "open", "type": "ohlcv"},
+        {"name": "high", "type": "ohlcv"},
+        {"name": "low", "type": "ohlcv"}
+      ],
+      "outputs": [{"name": "out", "type": "boolean"}],
+      "bars": [
+        {"close": 11.0, "open": 10.0, "high": 12.0, "low": 9.0},
+        {"close": 9.0, "open": 10.0, "high": 10.0, "low": 10.0}
+      ],
+      "expected_at_last_bar": false,
+      "tolerance": 0
+    },
+    {
+      "id": "ema_period3_last",
+      "snippet": "out = ta.ema(close, 3)\n",
+      "inputs": [{"name": "close", "type": "ohlcv"}],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"close": 10.0},
+        {"close": 11.0},
+        {"close": 12.0},
+        {"close": 13.0},
+        {"close": 14.0}
+      ],
+      "expected_at_last_bar": 13.25,
+      "tolerance": 1e-6
+    },
+    {
+      "id": "rsi_monotone_max",
+      "snippet": "out = ta.rsi(close, 14)\n",
+      "inputs": [{"name": "close", "type": "ohlcv"}],
+      "outputs": [{"name": "out", "type": "scalar"}],
+      "bars": [
+        {"close": 10.0}, {"close": 11.0}, {"close": 12.0}, {"close": 13.0},
+        {"close": 14.0}, {"close": 15.0}, {"close": 16.0}, {"close": 17.0},
+        {"close": 18.0}, {"close": 19.0}, {"close": 20.0}, {"close": 21.0},
+        {"close": 22.0}, {"close": 23.0}, {"close": 24.0}, {"close": 25.0}
+      ],
+      "expected_at_last_bar": 100.0,
+      "tolerance": 1e-6
+    }
+  ]
+}

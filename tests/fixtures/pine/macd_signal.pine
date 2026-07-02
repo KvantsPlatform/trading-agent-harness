@@ -1,0 +1,13 @@
+// @version=6
+strategy("MACD Signal", overlay=false)
+fast = input.int(12, "Fast EMA")
+slow = input.int(26, "Slow EMA")
+sig = input.int(9, "Signal EMA")
+fastEma = ta.ema(close, fast)
+slowEma = ta.ema(close, slow)
+macdLine = fastEma - slowEma
+signalLine = ta.ema(macdLine, sig)
+longCond = ta.crossover(macdLine, signalLine)
+shortCond = ta.crossunder(macdLine, signalLine)
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

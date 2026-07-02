@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    command: harness-api
+    environment:
+      HARNESS_DATA_DIR: /data
+      HARNESS_API_PORT: "8000"
+      HARNESS_API_TOKEN: ${HARNESS_API_TOKEN:-}
+      KVANTS_FORCE_SYNTHETIC: ${KVANTS_FORCE_SYNTHETIC:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - harness-data:/data
+
+  mcp:
+    build: .
+    command: harness-mcp --http --host 0.0.0.0 --port 8010
+    environment:
+      HARNESS_DATA_DIR: /data
+      HARNESS_MCP_TOKEN: ${HARNESS_MCP_TOKEN:?set HARNESS_MCP_TOKEN before exposing the MCP server}
+      KVANTS_FORCE_SYNTHETIC: ${KVANTS_FORCE_SYNTHETIC:-}
+    ports:
+      - "8010:8010"
+    volumes:
+      - harness-data:/data
+
+volumes:
+  harness-data:

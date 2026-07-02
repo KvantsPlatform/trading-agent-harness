@@ -1,0 +1,12 @@
+// @version=6
+strategy("ATR Volatility Filter", overlay=true)
+atrLen = input.int(14, "ATR Length")
+atrMult = input.float(1.5, "ATR Mult")
+atrVal = ta.atr(atrLen)
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+volOk = atrVal > ta.sma(atrVal, 50) * atrMult
+longCond = ta.crossover(fast, slow) and volOk
+shortCond = ta.crossunder(fast, slow) and volOk
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

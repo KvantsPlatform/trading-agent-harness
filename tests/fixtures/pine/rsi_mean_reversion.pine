@@ -1,0 +1,10 @@
+// @version=6
+strategy("RSI Mean Reversion", overlay=false)
+rsiLen = input.int(14, "RSI Length", minval=2, maxval=50)
+oversold = input.int(30, "Oversold", minval=10, maxval=40)
+overbought = input.int(70, "Overbought", minval=60, maxval=90)
+r = ta.rsi(close, rsiLen)
+longCond = ta.crossover(r, oversold)
+exitCond = ta.crossunder(r, overbought)
+strategy.entry("L", strategy.long, when=longCond)
+strategy.close("L", when=exitCond)

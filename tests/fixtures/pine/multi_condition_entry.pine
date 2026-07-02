@@ -1,0 +1,9 @@
+// @version=6
+strategy("Multi Condition Entry", overlay=true)
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+rsi = ta.rsi(close, 14)
+longCond = ta.crossover(fast, slow) and rsi < 70
+shortCond = ta.crossunder(fast, slow) and rsi > 30
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

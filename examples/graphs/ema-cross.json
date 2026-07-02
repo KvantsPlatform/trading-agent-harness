@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0.0",
+  "nodes": [
+    {
+      "id": "n_price",
+      "type": "price-feed",
+      "position": {
+        "x": 40,
+        "y": 200
+      },
+      "data": {
+        "params": {
+          "asset": "BTC/USDT:USDT",
+          "timeframe": "4h",
+          "exchange": "bybit"
+        }
+      }
+    },
+    {
+      "id": "n_portfolio",
+      "type": "portfolio-state",
+      "position": {
+        "x": 40,
+        "y": 500
+      },
+      "data": {
+        "params": {}
+      }
+    },
+    {
+      "id": "n_ema_fast",
+      "type": "ema",
+      "position": {
+        "x": 320,
+        "y": 100
+      },
+      "data": {
+        "params": {
+          "period": 12,
+          "source_field": "close"
+        }
+      }
+    },
+    {
+      "id": "n_ema_slow",
+      "type": "ema",
+      "position": {
+        "x": 320,
+        "y": 260
+      },
+      "data": {
+        "params": {
+          "period": 26,
+          "source_field": "close"
+        }
+      }
+    },
+    {
+      "id": "n_rsi",
+      "type": "rsi",
+      "position": {
+        "x": 320,
+        "y": 420
+      },
+      "data": {
+        "params": {
+          "period": 14,
+          "source_field": "close"
+        }
+      }
+    },
+    {
+      "id": "n_cross_up",
+      "type": "crossover",
+      "position": {
+        "x": 600,
+        "y": 140
+      },
+      "data": {
+        "params": {
+          "type": "cross_above"
+        }
+      }
+    },
+    {
+      "id": "n_cross_dn",
+      "type": "crossover",
+      "position": {
+        "x": 600,
+        "y": 300
+      },
+      "data": {
+        "params": {
+          "type": "cross_below"
+        }
+      }
+    },
+    {
+      "id": "n_rsi_thr",
+      "type": "threshold-cross",
+      "position": {
+        "x": 600,
+        "y": 460
+      },
+      "data": {
+        "params": {
+          "direction": "is_above",
+          "level": 50
+        }
+      }
+    },
+    {
+      "id": "n_and_long",
+      "type": "and-gate",
+      "position": {
+        "x": 880,
+        "y": 200
+      },
+      "data": {
+        "params": {}
+      }
+    },
+    {
+      "id": "n_entry_long",
+      "type": "entry-long",
+      "position": {
+        "x": 1140,
+        "y": 200
+      },
+      "data": {
+        "params": {}
+      }
+    },
+    {
+      "id": "n_exit_long",
+      "type": "exit-long",
+      "position": {
+        "x": 1140,
+        "y": 340
+      },
+      "data": {
+        "params": {}
+      }
+    },
+    {
+      "id": "n_size",
+      "type": "fixed-percentage",
+      "position": {
+        "x": 1400,
+        "y": 260
+      },
+      "data": {
+        "params": {
+          "size_pct": 20,
+          "leverage": 3
+        }
+      }
+    },
+    {
+      "id": "n_stop",
+      "type": "stop-loss",
+      "position": {
+        "x": 1660,
+        "y": 260
+      },
+      "data": {
+        "params": {
+          "type": "fixed_pct",
+          "distance": 3
+        }
+      }
+    },
+    {
+      "id": "n_tp",
+      "type": "take-profit",
+      "position": {
+        "x": 1920,
+        "y": 260
+      },
+      "data": {
+        "params": {
+          "type": "fixed_pct",
+          "distance": 6
+        }
+      }
+    },
+    {
+      "id": "n_exec",
+      "type": "market-order",
+      "position": {
+        "x": 2180,
+        "y": 260
+      },
+      "data": {
+        "params": {
+          "slippage_bps": 5
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_price",
+      "sourceHandle": "ohlcv",
+      "target": "n_ema_fast",
+      "targetHandle": "source"
+    },
+    {
+      "id": "e2",
+      "source": "n_price",
+      "sourceHandle": "ohlcv",
+      "target": "n_ema_slow",
+      "targetHandle": "source"
+    },
+    {
+      "id": "e3",
+      "source": "n_price",
+      "sourceHandle": "ohlcv",
+      "target": "n_rsi",
+      "targetHandle": "source"
+    },
+    {
+      "id": "e4",
+      "source": "n_ema_fast",
+      "sourceHandle": "ema",
+      "target": "n_cross_up",
+      "targetHandle": "fast"
+    },
+    {
+      "id": "e5",
+      "source": "n_ema_slow",
+      "sourceHandle": "ema",
+      "target": "n_cross_up",
+      "targetHandle": "slow"
+    },
+    {
+      "id": "e6",
+      "source": "n_ema_fast",
+      "sourceHandle": "ema",
+      "target": "n_cross_dn",
+      "targetHandle": "fast"
+    },
+    {
+      "id": "e7",
+      "source": "n_ema_slow",
+      "sourceHandle": "ema",
+      "target": "n_cross_dn",
+      "targetHandle": "slow"
+    },
+    {
+      "id": "e8",
+      "source": "n_rsi",
+      "sourceHandle": "rsi",
+      "target": "n_rsi_thr",
+      "targetHandle": "value"
+    },
+    {
+      "id": "e9",
+      "source": "n_cross_up",
+      "sourceHandle": "signal",
+      "target": "n_and_long",
+      "targetHandle": "a"
+    },
+    {
+      "id": "e10",
+      "source": "n_rsi_thr",
+      "sourceHandle": "signal",
+      "target": "n_and_long",
+      "targetHandle": "b"
+    },
+    {
+      "id": "e11",
+      "source": "n_and_long",
+      "sourceHandle": "result",
+      "target": "n_entry_long",
+      "targetHandle": "trigger"
+    },
+    {
+      "id": "e12",
+      "source": "n_cross_dn",
+      "sourceHandle": "signal",
+      "target": "n_exit_long",
+      "targetHandle": "trigger"
+    },
+    {
+      "id": "e13",
+      "source": "n_entry_long",
+      "sourceHandle": "signal",
+      "target": "n_size",
+      "targetHandle": "signal"
+    },
+    {
+      "id": "e14",
+      "source": "n_portfolio",
+      "sourceHandle": "portfolio",
+      "target": "n_size",
+      "targetHandle": "portfolio"
+    },
+    {
+      "id": "e15",
+      "source": "n_size",
+      "sourceHandle": "order",
+      "target": "n_stop",
+      "targetHandle": "order"
+    },
+    {
+      "id": "e16",
+      "source": "n_price",
+      "sourceHandle": "ohlcv",
+      "target": "n_stop",
+      "targetHandle": "price"
+    },
+    {
+      "id": "e17",
+      "source": "n_stop",
+      "sourceHandle": "guarded",
+      "target": "n_tp",
+      "targetHandle": "order"
+    },
+    {
+      "id": "e18",
+      "source": "n_price",
+      "sourceHandle": "ohlcv",
+      "target": "n_tp",
+      "targetHandle": "price"
+    },
+    {
+      "id": "e19",
+      "source": "n_tp",
+      "sourceHandle": "guarded",
+      "target": "n_exec",
+      "targetHandle": "order"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-agent-harness"
+version = "0.1.0"
+description = "Standalone harness for AI agents to create, validate, backtest, gate, score, and iterate node-graph trading strategies via CLI, MCP, or Python library."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [{ name = "Kvants" }]
+keywords = ["trading", "backtesting", "ai-agents", "mcp", "quant"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+# Pins mirror the monorepo's backend/requirements.txt known-good ranges.
+dependencies = [
+    "fastapi>=0.110.0,<1",
+    "uvicorn[standard]>=0.27.0,<1",
+    "sqlalchemy>=2.0.0,<3",
+    "pydantic>=2.5.0,<3",
+    "pandas>=2.1.0,<3",
+    # numpy 2.2 broke wheel compat for several downstream packages — cap below.
+    "numpy>=1.26.0,<2.2",
+    "scipy>=1.11.0,<2",
+    "ccxt>=4.4.0,<5",
+    "exchange-calendars>=4.13.2,<5",
+    # pyarrow 19+ requires numpy >=2 which conflicts with the cap above.
+    "pyarrow>=15.0.0,<19",
+    "duckdb>=1.0.0,<2",
+    # Bayesian parameter sweeps (engine/sweep.py TPE sampler)
+    "optuna>=3.5,<5",
+    "httpx>=0.27.0,<1",
+    "python-dotenv>=1.0,<2",
+    "mcp>=1.0.0,<2",
+    # njit kernels for hot rolling ops (ts_rank/decay_linear) in engine/formula.py
+    "numba>=0.65,<0.66",
+    "nautilus_trader>=1.209,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0,<9"]
+
+[project.scripts]
+harness = "harness_cli.main:main"
+harness-mcp = "harness_mcp.__main__:main"
+harness-api = "harness_api.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/KvantsPlatform/trading-agent-harness"
+
+[tool.setuptools.packages.find]
+include = ["harness_core*", "harness_cli*", "harness_mcp*", "harness_api*"]
+
+[tool.setuptools.package-data]
+"harness_core.catalog" = ["data/*.json"]
+"harness_core.engine.events" = ["data/*.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

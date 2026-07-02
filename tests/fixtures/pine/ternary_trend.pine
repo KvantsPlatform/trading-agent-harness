@@ -1,0 +1,9 @@
+// @version=6
+strategy("Ternary Trend", overlay=true)
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+trend = fast > slow ? 1 : -1
+longCond = trend == 1 and ta.crossover(close, fast)
+shortCond = trend == -1 and ta.crossunder(close, fast)
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

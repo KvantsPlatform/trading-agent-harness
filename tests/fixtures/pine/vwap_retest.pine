@@ -1,0 +1,7 @@
+// @version=6
+strategy("VWAP Retest", overlay=true)
+vw = ta.vwap(close)
+longCond = ta.crossover(close, vw)
+shortCond = ta.crossunder(close, vw)
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

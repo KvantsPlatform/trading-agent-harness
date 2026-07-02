@@ -1,0 +1,10 @@
+// @version=6
+strategy("If Else Entries", overlay=true)
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+longCond = ta.crossover(fast, slow)
+shortCond = ta.crossunder(fast, slow)
+if longCond
+    strategy.entry("L", strategy.long)
+if shortCond
+    strategy.entry("S", strategy.short)

@@ -1,0 +1,96 @@
+{
+  "_note": "Hand-curated subset of the 50+ target laid out in the Pine importer plan. Grow to 50+ over time by sourcing additional public TradingView strategies (LucF, ZenAndTheArtOfTrading, popular community shares). Each entry should attribute source_url when pulled from the wild. The current corpus is hand-written by the test author and exercises the Pine v6 subset the parser supports.",
+  "_followup": "Grow to 50+ entries (target from plan). Suggested additions: LucF Anchored VWAP, Heikin-Ashi strategies, divergence patterns, Ichimoku Cloud, Renko, multi-symbol baskets, more user-defined-function styles.",
+  "entries": [
+    {
+      "name": "sma_crossover_basic.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Canonical fast/slow SMA crossover with input parameters."
+    },
+    {
+      "name": "rsi_mean_reversion.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Classic RSI oversold/overbought mean-reversion with strategy.close exit."
+    },
+    {
+      "name": "macd_signal.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "MACD line/signal cross built from two EMAs (no tuple destructuring; parser limitation in v1)."
+    },
+    {
+      "name": "bollinger_breakout.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Bollinger Band breakout built from SMA + stdev (avoids tuple-destructured ta.bb)."
+    },
+    {
+      "name": "multi_condition_entry.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Multi-condition entry combining ta.crossover with RSI filter using `and`."
+    },
+    {
+      "name": "user_defined_smoothing.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "User-defined function via Pine `=>` syntax. Should produce a custom node."
+    },
+    {
+      "name": "mtf_request_security.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Multi-timeframe via request.security on the same symbol at 4h."
+    },
+    {
+      "name": "supertrend_basic.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Supertrend direction-based long/short signal."
+    },
+    {
+      "name": "adx_trend_filter.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "ADX > 25 trend filter combined with SMA crossover."
+    },
+    {
+      "name": "channel_breakout.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Donchian-style highest/lowest channel breakout with series indexing."
+    },
+    {
+      "name": "vwap_retest.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Simple VWAP cross signal."
+    },
+    {
+      "name": "if_else_entries.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "if/end-block control flow gating strategy.entry calls."
+    },
+    {
+      "name": "ternary_trend.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Ternary expression for trend bias scalar."
+    },
+    {
+      "name": "atr_volatility_filter.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "ATR-based volatility filter combined with SMA crossover."
+    },
+    {
+      "name": "dual_rsi_user_fn.pine",
+      "source_url": "hand-written (Kvants test author)",
+      "expected": "imports",
+      "notes": "Dual RSI with custom zigzag function — exercises user-fn + multi-indicator combo."
+    }
+  ]
+}

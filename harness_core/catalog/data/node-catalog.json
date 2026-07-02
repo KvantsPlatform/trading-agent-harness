@@ -1,0 +1,3046 @@
+{
+  "version": "1.0.0",
+  "categories": {
+    "data": {
+      "color": "#10b981",
+      "label": "Data Source"
+    },
+    "indicator": {
+      "color": "#3b82f6",
+      "label": "Indicator"
+    },
+    "condition": {
+      "color": "#f59e0b",
+      "label": "Condition"
+    },
+    "logic": {
+      "color": "#6b7280",
+      "label": "Logic Gate"
+    },
+    "signal": {
+      "color": "#eab308",
+      "label": "Signal"
+    },
+    "sizing": {
+      "color": "#8b5cf6",
+      "label": "Position Sizing"
+    },
+    "risk": {
+      "color": "#ef4444",
+      "label": "Risk Control"
+    },
+    "execution": {
+      "color": "#06b6d4",
+      "label": "Execution"
+    }
+  },
+  "dataTypes": {
+    "ohlcv": {
+      "color": "#10b981",
+      "label": "OHLCV Series"
+    },
+    "scalar": {
+      "color": "#3b82f6",
+      "label": "Scalar Series"
+    },
+    "boolean": {
+      "color": "#f59e0b",
+      "label": "Boolean Series"
+    },
+    "signal": {
+      "color": "#eab308",
+      "label": "Trade Signal"
+    },
+    "sized": {
+      "color": "#8b5cf6",
+      "label": "Sized Order"
+    },
+    "guarded": {
+      "color": "#ef4444",
+      "label": "Guarded Order"
+    },
+    "portfolio": {
+      "color": "#06b6d4",
+      "label": "Portfolio State"
+    },
+    "execution": {
+      "color": "#06b6d4",
+      "label": "Execution Result"
+    },
+    "universe": {
+      "label": "Universe",
+      "color": "#7c5cff"
+    }
+  },
+  "nodes": [
+    {
+      "type": "price-feed",
+      "category": "data",
+      "label": "Price Feed",
+      "icon": "CandlestickChart",
+      "tier": "mvp",
+      "asset_class": "both",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "ohlcv",
+          "label": "OHLCV",
+          "dataType": "ohlcv"
+        }
+      ],
+      "params": {
+        "asset": {
+          "type": "select",
+          "default": "BTC/USDT:USDT",
+          "options": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "ARB/USDT:USDT",
+            "OP/USDT:USDT"
+          ]
+        },
+        "timeframe": {
+          "type": "select",
+          "default": "1h",
+          "options": [
+            "1m",
+            "3m",
+            "5m",
+            "10m",
+            "15m",
+            "30m",
+            "1h",
+            "2h",
+            "4h",
+            "6h",
+            "8h",
+            "12h",
+            "1d",
+            "3d",
+            "1w"
+          ]
+        },
+        "exchange": {
+          "type": "select",
+          "default": "okx",
+          "options": [
+            "okx",
+            "bybit",
+            "binance",
+            "hyperliquid",
+            "kucoinfutures"
+          ]
+        }
+      }
+    },
+    {
+      "type": "funding-rate-feed",
+      "category": "data",
+      "label": "Funding Rate Feed",
+      "icon": "Percent",
+      "tier": "mvp",
+      "asset_class": "crypto",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "funding",
+          "label": "Funding Rate",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "asset": {
+          "type": "select",
+          "default": "BTC/USDT:USDT",
+          "options": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "ARB/USDT:USDT",
+            "OP/USDT:USDT"
+          ]
+        },
+        "exchange": {
+          "type": "select",
+          "default": "binance",
+          "options": [
+            "binance",
+            "bybit",
+            "okx"
+          ]
+        }
+      },
+      "description": "Perp funding rate (per-interval, e.g. 0.0001=1bp/8h) as a bar-aligned scalar signal. World-2 carry. Use binance for deep history."
+    },
+    {
+      "type": "universe",
+      "category": "data",
+      "label": "Universe",
+      "icon": "List",
+      "tier": "mvp",
+      "asset_class": "crypto",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "universe",
+          "label": "Universe",
+          "dataType": "universe"
+        }
+      ],
+      "params": {
+        "assets": {
+          "type": "multiselect",
+          "default": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "ARB/USDT:USDT",
+            "OP/USDT:USDT"
+          ],
+          "options": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "ARB/USDT:USDT",
+            "OP/USDT:USDT"
+          ]
+        },
+        "timeframe": {
+          "type": "select",
+          "default": "1d",
+          "options": [
+            "1m",
+            "3m",
+            "5m",
+            "10m",
+            "15m",
+            "30m",
+            "1h",
+            "2h",
+            "4h",
+            "6h",
+            "8h",
+            "12h",
+            "1d",
+            "3d",
+            "1w"
+          ]
+        },
+        "exchange": {
+          "type": "select",
+          "default": "binance",
+          "options": [
+            "binance",
+            "bybit",
+            "okx"
+          ]
+        }
+      },
+      "description": "A basket of assets to rank cross-sectionally (World 4 / T3). Feeds a cross-sectional strategy node."
+    },
+    {
+      "type": "cross-sectional-momentum",
+      "category": "signal",
+      "label": "Cross-Sectional Momentum",
+      "icon": "ArrowUpDown",
+      "tier": "mvp",
+      "asset_class": "crypto",
+      "inputs": [
+        {
+          "id": "universe",
+          "label": "Universe",
+          "dataType": "universe"
+        }
+      ],
+      "outputs": [],
+      "params": {
+        "lookback": {
+          "type": "number",
+          "default": 30,
+          "min": 2,
+          "max": 365
+        },
+        "top_n": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 50
+        },
+        "bottom_n": {
+          "type": "number",
+          "default": 3,
+          "min": 0,
+          "max": 50
+        },
+        "rebalance_bars": {
+          "type": "number",
+          "default": 7,
+          "min": 1,
+          "max": 90
+        },
+        "market_neutral": {
+          "type": "boolean",
+          "default": true
+        },
+        "liquidity_top_k": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 50
+        },
+        "factor": {
+          "type": "select",
+          "default": "momentum",
+          "options": [
+            "momentum",
+            "low_vol",
+            "multi",
+            "reversal",
+            "funding",
+            "carry_momentum"
+          ]
+        }
+      },
+      "description": "Rank the universe by a factor (trailing return / low-vol / multi-factor composite / short-term reversal / perp funding); long the top_n, short the bottom_n (market-neutral), rebalance every rebalance_bars. Routes to the cross-sectional portfolio engine. factor='funding' is the carry cross-section \u2014 rank by trailing funding, long the cheapest-funded / short the richest, and the funding cashflow is harvested into the P&L. liquidity_top_k>0 \u2192 dynamic point-in-time universe: only the K most-liquid names are eligible each rebalance (survivorship-free)."
+    },
+    {
+      "type": "delta-neutral-carry",
+      "category": "signal",
+      "label": "Delta-Neutral Carry",
+      "icon": "Scale",
+      "tier": "mvp",
+      "asset_class": "crypto",
+      "inputs": [],
+      "outputs": [],
+      "params": {
+        "asset": {
+          "type": "select",
+          "default": "BTC/USDT:USDT",
+          "options": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "ARB/USDT:USDT",
+            "OP/USDT:USDT"
+          ]
+        },
+        "exchange": {
+          "type": "select",
+          "default": "binance",
+          "options": [
+            "binance",
+            "bybit",
+            "okx"
+          ]
+        },
+        "timeframe": {
+          "type": "select",
+          "default": "8h",
+          "options": [
+            "8h",
+            "4h",
+            "1h",
+            "1d"
+          ]
+        },
+        "entry_funding_bps": {
+          "type": "number",
+          "default": 0,
+          "min": -50,
+          "max": 100
+        },
+        "gross_exposure": {
+          "type": "number",
+          "default": 1.0,
+          "min": 0.1,
+          "max": 4.0
+        }
+      },
+      "description": "Long spot + short perp of the same asset (two legs) to collect funding delta-neutral. Held when funding is above entry_funding_bps. Routes to the two-leg carry engine (World 2 / T2)."
+    },
+    {
+      "type": "pairs-trade",
+      "category": "signal",
+      "label": "Pairs Trade (Relative Value)",
+      "icon": "GitCompare",
+      "tier": "mvp",
+      "asset_class": "crypto",
+      "inputs": [],
+      "outputs": [],
+      "params": {
+        "asset_a": {
+          "type": "select",
+          "default": "ETH/USDT:USDT",
+          "options": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "XRP/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "ADA/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "LTC/USDT:USDT",
+            "BCH/USDT:USDT",
+            "DOT/USDT:USDT",
+            "ATOM/USDT:USDT",
+            "UNI/USDT:USDT",
+            "NEAR/USDT:USDT"
+          ]
+        },
+        "asset_b": {
+          "type": "select",
+          "default": "BTC/USDT:USDT",
+          "options": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "XRP/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "ADA/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "LTC/USDT:USDT",
+            "BCH/USDT:USDT",
+            "DOT/USDT:USDT",
+            "ATOM/USDT:USDT",
+            "UNI/USDT:USDT",
+            "NEAR/USDT:USDT"
+          ]
+        },
+        "exchange": {
+          "type": "select",
+          "default": "binance",
+          "options": [
+            "binance",
+            "bybit",
+            "okx"
+          ]
+        },
+        "timeframe": {
+          "type": "select",
+          "default": "1d",
+          "options": [
+            "1d",
+            "4h",
+            "8h",
+            "1h"
+          ]
+        },
+        "lookback": {
+          "type": "number",
+          "default": 30,
+          "min": 5,
+          "max": 200
+        },
+        "entry_z": {
+          "type": "number",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 5.0
+        },
+        "exit_z": {
+          "type": "number",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "gross_exposure": {
+          "type": "number",
+          "default": 1.0,
+          "min": 0.1,
+          "max": 4.0
+        }
+      },
+      "description": "Long A / short B on spread (log A/B) z-score mean-reversion. Short the spread when z>=entry_z, long when z<=-entry_z, flat when |z|<=exit_z. Two-leg relative-value engine (World 3)."
+    },
+    {
+      "type": "constant-value",
+      "category": "data",
+      "label": "Constant",
+      "icon": "Hash",
+      "tier": "mvp",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "value",
+          "label": "Value",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "value": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    {
+      "type": "portfolio-state",
+      "category": "data",
+      "label": "Portfolio State",
+      "icon": "Wallet",
+      "tier": "mvp",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "sma",
+      "category": "indicator",
+      "label": "SMA",
+      "icon": "TrendingUp",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sma",
+          "label": "SMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "ema",
+      "category": "indicator",
+      "label": "EMA",
+      "icon": "TrendingUp",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ema",
+          "label": "EMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 12,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "rsi",
+      "category": "indicator",
+      "label": "RSI",
+      "icon": "Activity",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "rsi",
+          "label": "RSI",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 100
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low"
+          ]
+        }
+      }
+    },
+    {
+      "type": "bollinger-bands",
+      "category": "indicator",
+      "label": "Bollinger Bands",
+      "icon": "BarChartHorizontal",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "upper",
+          "label": "Upper",
+          "dataType": "scalar"
+        },
+        {
+          "id": "middle",
+          "label": "Middle",
+          "dataType": "scalar"
+        },
+        {
+          "id": "lower",
+          "label": "Lower",
+          "dataType": "scalar"
+        },
+        {
+          "id": "width",
+          "label": "Width",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 200
+        },
+        "std_dev": {
+          "type": "number",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1
+        }
+      }
+    },
+    {
+      "type": "atr",
+      "category": "indicator",
+      "label": "ATR",
+      "icon": "Waves",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "atr",
+          "label": "ATR",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 100
+        }
+      }
+    },
+    {
+      "type": "threshold-cross",
+      "category": "condition",
+      "label": "Threshold Cross",
+      "icon": "ArrowUpDown",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "value",
+          "label": "Value",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "direction": {
+          "type": "select",
+          "default": "crosses_above",
+          "options": [
+            "crosses_above",
+            "crosses_below",
+            "is_above",
+            "is_below"
+          ]
+        },
+        "level": {
+          "type": "number",
+          "default": 50
+        }
+      }
+    },
+    {
+      "type": "crossover",
+      "category": "condition",
+      "label": "Crossover",
+      "icon": "Shuffle",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "fast",
+          "label": "Fast",
+          "dataType": "scalar"
+        },
+        {
+          "id": "slow",
+          "label": "Slow",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "type": {
+          "type": "select",
+          "default": "cross_above",
+          "options": [
+            "cross_above",
+            "cross_below"
+          ]
+        }
+      }
+    },
+    {
+      "type": "and-gate",
+      "category": "logic",
+      "label": "AND",
+      "icon": "CircuitBoard",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "dataType": "boolean"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "dataType": "boolean"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "dataType": "boolean",
+          "optional": true
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "dataType": "boolean",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "label": "Result",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "or-gate",
+      "category": "logic",
+      "label": "OR",
+      "icon": "GitMerge",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "dataType": "boolean"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "dataType": "boolean"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "dataType": "boolean",
+          "optional": true
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "dataType": "boolean",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "label": "Result",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "entry-long",
+      "category": "signal",
+      "label": "Entry Long",
+      "icon": "ArrowUp",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "trigger",
+          "label": "Trigger",
+          "dataType": "boolean"
+        },
+        {
+          "id": "qty",
+          "label": "Pine qty",
+          "dataType": "scalar"
+        },
+        {
+          "id": "limit_price",
+          "label": "Limit price",
+          "dataType": "scalar"
+        },
+        {
+          "id": "stop_price",
+          "label": "Stop price",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "entry-short",
+      "category": "signal",
+      "label": "Entry Short",
+      "icon": "ArrowDown",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "trigger",
+          "label": "Trigger",
+          "dataType": "boolean"
+        },
+        {
+          "id": "qty",
+          "label": "Pine qty",
+          "dataType": "scalar"
+        },
+        {
+          "id": "limit_price",
+          "label": "Limit price",
+          "dataType": "scalar"
+        },
+        {
+          "id": "stop_price",
+          "label": "Stop price",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "exit-long",
+      "category": "signal",
+      "label": "Exit Long",
+      "icon": "LogOut",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "trigger",
+          "label": "Trigger",
+          "dataType": "boolean"
+        },
+        {
+          "id": "qty",
+          "label": "Pine qty",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "exit-short",
+      "category": "signal",
+      "label": "Exit Short",
+      "icon": "LogOut",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "trigger",
+          "label": "Trigger",
+          "dataType": "boolean"
+        },
+        {
+          "id": "qty",
+          "label": "Pine qty",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "fixed-percentage",
+      "category": "sizing",
+      "label": "Fixed % Sizing",
+      "icon": "Percent",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        },
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        },
+        {
+          "id": "strength",
+          "label": "Conviction (0-1)",
+          "dataType": "scalar",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "sized"
+        }
+      ],
+      "params": {
+        "size_pct": {
+          "type": "number",
+          "default": 20,
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1
+        },
+        "leverage": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 20
+        },
+        "min_size_factor": {
+          "type": "number",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.05
+        }
+      }
+    },
+    {
+      "type": "signal-strength",
+      "category": "indicator",
+      "label": "Signal Strength",
+      "icon": "Activity",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "value",
+          "label": "Value",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "strength",
+          "label": "Strength (0-1)",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "mode": {
+          "type": "select",
+          "default": "absdev_from_mid",
+          "options": [
+            "absdev_from_mid",
+            "linear_range",
+            "rolling_zscore"
+          ]
+        },
+        "mid": {
+          "type": "number",
+          "default": 50,
+          "min": -1000,
+          "max": 1000,
+          "step": 0.5
+        },
+        "max_deviation": {
+          "type": "number",
+          "default": 50,
+          "min": 0.01,
+          "max": 1000,
+          "step": 0.5
+        },
+        "lookback": {
+          "type": "number",
+          "default": 20,
+          "min": 5,
+          "max": 500
+        }
+      }
+    },
+    {
+      "type": "atr-based-sizing",
+      "category": "sizing",
+      "label": "ATR Sizing",
+      "icon": "Ruler",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        },
+        {
+          "id": "atr",
+          "label": "ATR",
+          "dataType": "scalar"
+        },
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "sized"
+        }
+      ],
+      "params": {
+        "risk_pct": {
+          "type": "number",
+          "default": 1.5,
+          "min": 0.1,
+          "max": 10,
+          "step": 0.1
+        },
+        "atr_multiplier": {
+          "type": "number",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1
+        },
+        "leverage": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 20
+        }
+      }
+    },
+    {
+      "type": "stop-loss",
+      "category": "risk",
+      "label": "Stop Loss",
+      "icon": "ShieldAlert",
+      "tier": "mvp",
+      "mandatory": true,
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "sized"
+        },
+        {
+          "id": "price",
+          "label": "Price",
+          "dataType": "ohlcv"
+        },
+        {
+          "id": "stop_price",
+          "label": "Stop price",
+          "dataType": "scalar"
+        },
+        {
+          "id": "long_stop_price",
+          "label": "Long stop",
+          "dataType": "scalar"
+        },
+        {
+          "id": "short_stop_price",
+          "label": "Short stop",
+          "dataType": "scalar"
+        },
+        {
+          "id": "loss_ticks",
+          "label": "Loss ticks",
+          "dataType": "scalar"
+        },
+        {
+          "id": "long_loss_ticks",
+          "label": "Long loss ticks",
+          "dataType": "scalar"
+        },
+        {
+          "id": "short_loss_ticks",
+          "label": "Short loss ticks",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "guarded",
+          "label": "Guarded",
+          "dataType": "guarded"
+        }
+      ],
+      "params": {
+        "type": {
+          "type": "select",
+          "default": "fixed_pct",
+          "options": [
+            "fixed_pct",
+            "atr_based",
+            "trailing_pct",
+            "trailing_atr",
+            "pine_price",
+            "pine_ticks"
+          ]
+        },
+        "distance": {
+          "type": "number",
+          "default": 3,
+          "min": 0.1,
+          "max": 50,
+          "step": 0.1
+        },
+        "atr_multiplier": {
+          "type": "number",
+          "default": 2,
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1
+        },
+        "activate_after_pct": {
+          "type": "number",
+          "default": 1.5,
+          "min": 0,
+          "max": 50,
+          "step": 0.1
+        }
+      }
+    },
+    {
+      "type": "take-profit",
+      "category": "risk",
+      "label": "Take Profit",
+      "icon": "Target",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "guarded"
+        },
+        {
+          "id": "price",
+          "label": "Price",
+          "dataType": "ohlcv"
+        },
+        {
+          "id": "take_profit_price",
+          "label": "Take-profit price",
+          "dataType": "scalar"
+        },
+        {
+          "id": "long_take_profit_price",
+          "label": "Long take-profit",
+          "dataType": "scalar"
+        },
+        {
+          "id": "short_take_profit_price",
+          "label": "Short take-profit",
+          "dataType": "scalar"
+        },
+        {
+          "id": "profit_ticks",
+          "label": "Profit ticks",
+          "dataType": "scalar"
+        },
+        {
+          "id": "long_profit_ticks",
+          "label": "Long profit ticks",
+          "dataType": "scalar"
+        },
+        {
+          "id": "short_profit_ticks",
+          "label": "Short profit ticks",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "guarded",
+          "label": "Guarded",
+          "dataType": "guarded"
+        }
+      ],
+      "params": {
+        "type": {
+          "type": "select",
+          "default": "fixed_pct",
+          "options": [
+            "fixed_pct",
+            "r_multiple",
+            "volatility_scaled",
+            "pine_price",
+            "pine_ticks"
+          ]
+        },
+        "distance": {
+          "type": "number",
+          "default": 6,
+          "min": 0.1,
+          "max": 100,
+          "step": 0.1
+        },
+        "r_multiple": {
+          "type": "number",
+          "default": 2,
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1
+        },
+        "vol_multiplier": {
+          "type": "number",
+          "default": 1.5,
+          "min": 0.1,
+          "max": 10,
+          "step": 0.1
+        }
+      }
+    },
+    {
+      "type": "time-exit",
+      "category": "risk",
+      "label": "Time Exit",
+      "icon": "Clock",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "guarded"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "guarded",
+          "label": "Guarded",
+          "dataType": "guarded"
+        }
+      ],
+      "params": {
+        "max_bars": {
+          "type": "number",
+          "default": 24,
+          "min": 1,
+          "max": 1000,
+          "step": 1
+        }
+      }
+    },
+    {
+      "type": "llm-decision-review",
+      "category": "risk",
+      "label": "LLM Decision Review",
+      "icon": "Brain",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "guarded"
+        },
+        {
+          "id": "context_a",
+          "label": "Context A",
+          "dataType": "scalar",
+          "optional": true
+        },
+        {
+          "id": "context_b",
+          "label": "Context B",
+          "dataType": "scalar",
+          "optional": true
+        },
+        {
+          "id": "context_c",
+          "label": "Context C",
+          "dataType": "scalar",
+          "optional": true
+        },
+        {
+          "id": "context_d",
+          "label": "Context D",
+          "dataType": "scalar",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "guarded",
+          "label": "Guarded",
+          "dataType": "guarded"
+        }
+      ],
+      "params": {
+        "enabled": {
+          "type": "select",
+          "default": "on",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "model": {
+          "type": "select",
+          "default": "",
+          "options": [
+            "",
+            "anthropic/claude-sonnet-4.6",
+            "anthropic/claude-3.5-haiku",
+            "openai/gpt-4o",
+            "openai/gpt-4o-mini",
+            "deepseek/deepseek-chat",
+            "google/gemini-2.5-flash"
+          ]
+        },
+        "mode": {
+          "type": "select",
+          "default": "advise_block_modify",
+          "options": [
+            "advise_only",
+            "advise_and_modify",
+            "advise_block_modify"
+          ]
+        },
+        "run_in_backtest": {
+          "type": "select",
+          "default": "off",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "max_calls_per_run": {
+          "type": "number",
+          "default": 50,
+          "min": 1,
+          "max": 500,
+          "step": 1
+        },
+        "temperature": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      }
+    },
+    {
+      "type": "market-order",
+      "category": "execution",
+      "label": "Market Order",
+      "icon": "Send",
+      "tier": "mvp",
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "guarded"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "execution",
+          "label": "Execution",
+          "dataType": "execution"
+        }
+      ],
+      "params": {
+        "slippage_bps": {
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 100,
+          "step": 0.5
+        }
+      }
+    },
+    {
+      "type": "macd",
+      "category": "indicator",
+      "label": "MACD",
+      "icon": "Waves",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "macd_line",
+          "label": "MACD",
+          "dataType": "scalar"
+        },
+        {
+          "id": "signal_line",
+          "label": "Signal",
+          "dataType": "scalar"
+        },
+        {
+          "id": "histogram",
+          "label": "Hist",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "fast": {
+          "type": "number",
+          "default": 12,
+          "min": 2,
+          "max": 100
+        },
+        "slow": {
+          "type": "number",
+          "default": 26,
+          "min": 2,
+          "max": 200
+        },
+        "signal": {
+          "type": "number",
+          "default": 9,
+          "min": 2,
+          "max": 50
+        }
+      }
+    },
+    {
+      "type": "stochastic",
+      "category": "indicator",
+      "label": "Stochastic",
+      "icon": "Activity",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "k",
+          "label": "%K",
+          "dataType": "scalar"
+        },
+        {
+          "id": "d",
+          "label": "%D",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "k_period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 100
+        },
+        "d_period": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 20
+        }
+      }
+    },
+    {
+      "type": "adx",
+      "category": "indicator",
+      "label": "ADX",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "adx",
+          "label": "ADX",
+          "dataType": "scalar"
+        },
+        {
+          "id": "plus_di",
+          "label": "+DI",
+          "dataType": "scalar"
+        },
+        {
+          "id": "minus_di",
+          "label": "-DI",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 100
+        }
+      }
+    },
+    {
+      "type": "vwap",
+      "category": "indicator",
+      "label": "VWAP",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "vwap",
+          "label": "VWAP",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "obv",
+      "category": "indicator",
+      "label": "OBV",
+      "icon": "BarChart3",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "obv",
+          "label": "OBV",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "volume-sma",
+      "category": "indicator",
+      "label": "Volume SMA",
+      "icon": "BarChart",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "vol_sma",
+          "label": "Vol SMA",
+          "dataType": "scalar"
+        },
+        {
+          "id": "vol_ratio",
+          "label": "Ratio",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 200
+        }
+      }
+    },
+    {
+      "type": "realised-volatility",
+      "category": "indicator",
+      "label": "Realised Vol",
+      "icon": "Waves",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "vol",
+          "label": "Vol",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "window": {
+          "type": "number",
+          "default": 30,
+          "min": 5,
+          "max": 200
+        },
+        "annualise": {
+          "type": "toggle",
+          "default": true
+        }
+      }
+    },
+    {
+      "type": "supertrend",
+      "category": "indicator",
+      "label": "Supertrend",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "supertrend",
+          "label": "Trend",
+          "dataType": "scalar"
+        },
+        {
+          "id": "direction",
+          "label": "Dir",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 10,
+          "min": 2,
+          "max": 100
+        },
+        "multiplier": {
+          "type": "number",
+          "default": 3.0,
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1
+        }
+      }
+    },
+    {
+      "type": "formula",
+      "category": "indicator",
+      "label": "Formula",
+      "icon": "Calculator",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "dataType": "scalar"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "dataType": "scalar",
+          "optional": true
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "dataType": "scalar",
+          "optional": true
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "dataType": "scalar",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "label": "Result",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "expression": {
+          "type": "text",
+          "default": "(a - b) / (a + b)"
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "category": "condition",
+      "label": "Compare",
+      "icon": "GitCompare",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "dataType": "scalar"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "operator": {
+          "type": "select",
+          "default": ">",
+          "options": [
+            ">",
+            "<",
+            ">=",
+            "<=",
+            "=="
+          ]
+        }
+      }
+    },
+    {
+      "type": "range-check",
+      "category": "condition",
+      "label": "Range Check",
+      "icon": "Brackets",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "value",
+          "label": "Value",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "in_range",
+          "label": "In",
+          "dataType": "boolean"
+        },
+        {
+          "id": "out_of_range",
+          "label": "Out",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "min_value": {
+          "type": "number",
+          "default": 30
+        },
+        "max_value": {
+          "type": "number",
+          "default": 70
+        }
+      }
+    },
+    {
+      "type": "time-filter",
+      "category": "condition",
+      "label": "Time Filter",
+      "icon": "Clock",
+      "tier": "core",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "active",
+          "label": "Active",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "hour_start": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 23
+        },
+        "hour_end": {
+          "type": "number",
+          "default": 23,
+          "min": 0,
+          "max": 23
+        }
+      }
+    },
+    {
+      "type": "cooldown",
+      "category": "condition",
+      "label": "Cooldown",
+      "icon": "Timer",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "trigger",
+          "label": "Trigger",
+          "dataType": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filtered",
+          "label": "Filtered",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "bars": {
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 1000
+        }
+      }
+    },
+    {
+      "type": "confirmation",
+      "category": "condition",
+      "label": "Confirmation",
+      "icon": "CheckCheck",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "confirmed",
+          "label": "Confirmed",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "bars": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 50
+        }
+      }
+    },
+    {
+      "type": "not-gate",
+      "category": "logic",
+      "label": "NOT",
+      "icon": "Ban",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "inverted",
+          "label": "Inverted",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "majority",
+      "category": "logic",
+      "label": "Majority",
+      "icon": "Users",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "dataType": "boolean"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "dataType": "boolean"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "dataType": "boolean"
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "dataType": "boolean",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "result",
+          "label": "Result",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "threshold": {
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 4
+        }
+      }
+    },
+    {
+      "type": "flip-position",
+      "category": "signal",
+      "label": "Flip Position",
+      "icon": "ArrowLeftRight",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "long_trigger",
+          "label": "Long",
+          "dataType": "boolean"
+        },
+        {
+          "id": "short_trigger",
+          "label": "Short",
+          "dataType": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "volatility-target",
+      "category": "sizing",
+      "label": "Vol Target",
+      "icon": "Target",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        },
+        {
+          "id": "volatility",
+          "label": "Vol",
+          "dataType": "scalar"
+        },
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "sized"
+        }
+      ],
+      "params": {
+        "target_vol": {
+          "type": "number",
+          "default": 20,
+          "min": 1,
+          "max": 100
+        },
+        "leverage": {
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 20
+        }
+      }
+    },
+    {
+      "type": "fixed-amount",
+      "category": "sizing",
+      "label": "Fixed $ Amount",
+      "icon": "DollarSign",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "dataType": "signal"
+        },
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "sized"
+        }
+      ],
+      "params": {
+        "amount_usd": {
+          "type": "number",
+          "default": 1000,
+          "min": 1,
+          "max": 10000000
+        },
+        "leverage": {
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 20
+        }
+      }
+    },
+    {
+      "type": "trailing-stop",
+      "category": "risk",
+      "label": "Trailing Stop",
+      "icon": "TrendingDown",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "guarded"
+        },
+        {
+          "id": "price",
+          "label": "Price",
+          "dataType": "ohlcv"
+        },
+        {
+          "id": "trail_points",
+          "label": "Trail activation ticks",
+          "dataType": "scalar"
+        },
+        {
+          "id": "trail_offset",
+          "label": "Trail offset ticks",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "guarded",
+          "label": "Guarded",
+          "dataType": "guarded"
+        }
+      ],
+      "params": {
+        "type": {
+          "type": "select",
+          "default": "fixed_pct",
+          "options": [
+            "fixed_pct",
+            "pine_ticks"
+          ]
+        },
+        "trail_pct": {
+          "type": "number",
+          "default": 2,
+          "min": 0.1,
+          "max": 50,
+          "step": 0.1
+        },
+        "activation_pct": {
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 50,
+          "step": 0.1
+        }
+      }
+    },
+    {
+      "type": "max-drawdown-limit",
+      "category": "risk",
+      "label": "Max Drawdown",
+      "icon": "ShieldX",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "active",
+          "label": "Active",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "max_dd_pct": {
+          "type": "number",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "step": 0.5
+        },
+        "action": {
+          "type": "select",
+          "default": "halt_new_trades",
+          "options": [
+            "halt_new_trades",
+            "close_all",
+            "reduce_50pct"
+          ]
+        }
+      }
+    },
+    {
+      "type": "max-positions",
+      "category": "risk",
+      "label": "Max Positions",
+      "icon": "Layers",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "can_trade",
+          "label": "Allow",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "max_count": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 20
+        }
+      }
+    },
+    {
+      "type": "max-exposure",
+      "category": "risk",
+      "label": "Max Exposure",
+      "icon": "Gauge",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "dataType": "portfolio"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "can_trade",
+          "label": "Allow",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "max_gross_pct": {
+          "type": "number",
+          "default": 100,
+          "min": 1,
+          "max": 500
+        }
+      }
+    },
+    {
+      "type": "limit-order",
+      "category": "execution",
+      "label": "Limit Order",
+      "icon": "Crosshair",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "order",
+          "label": "Order",
+          "dataType": "guarded"
+        },
+        {
+          "id": "price",
+          "label": "Price",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "execution",
+          "label": "Execution",
+          "dataType": "execution"
+        }
+      ],
+      "params": {
+        "offset_bps": {
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 200,
+          "step": 0.5
+        },
+        "timeout_bars": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 50
+        }
+      }
+    },
+    {
+      "type": "rma",
+      "category": "indicator",
+      "label": "RMA (Wilder)",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "rma",
+          "label": "RMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "wma",
+      "category": "indicator",
+      "label": "WMA",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "wma",
+          "label": "WMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "vwma",
+      "category": "indicator",
+      "label": "VWMA",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "vwma",
+          "label": "VWMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "hma",
+      "category": "indicator",
+      "label": "HMA",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hma",
+          "label": "HMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "dema",
+      "category": "indicator",
+      "label": "DEMA",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "dema",
+          "label": "DEMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "tema",
+      "category": "indicator",
+      "label": "TEMA",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "tema",
+          "label": "TEMA",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low",
+            "volume"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cci",
+      "category": "indicator",
+      "label": "CCI",
+      "icon": "Activity",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "cci",
+          "label": "CCI",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 200
+        }
+      }
+    },
+    {
+      "type": "mfi",
+      "category": "indicator",
+      "label": "MFI",
+      "icon": "Activity",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mfi",
+          "label": "MFI",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 100
+        }
+      }
+    },
+    {
+      "type": "williams-r",
+      "category": "indicator",
+      "label": "Williams %R",
+      "icon": "Activity",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "williams_r",
+          "label": "%R",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 100
+        }
+      }
+    },
+    {
+      "type": "roc",
+      "category": "indicator",
+      "label": "ROC",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "roc",
+          "label": "ROC",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 1,
+          "max": 200
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low"
+          ]
+        }
+      }
+    },
+    {
+      "type": "momentum",
+      "category": "indicator",
+      "label": "Momentum",
+      "icon": "Zap",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "momentum",
+          "label": "Mom",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 10,
+          "min": 1,
+          "max": 200
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low"
+          ]
+        }
+      }
+    },
+    {
+      "type": "keltner-channel",
+      "category": "indicator",
+      "label": "Keltner Channel",
+      "icon": "BarChartHorizontal",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "upper",
+          "label": "Upper",
+          "dataType": "scalar"
+        },
+        {
+          "id": "middle",
+          "label": "Middle",
+          "dataType": "scalar"
+        },
+        {
+          "id": "lower",
+          "label": "Lower",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "ema_period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 200
+        },
+        "atr_period": {
+          "type": "number",
+          "default": 10,
+          "min": 2,
+          "max": 100
+        },
+        "multiplier": {
+          "type": "number",
+          "default": 1.5,
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1
+        }
+      }
+    },
+    {
+      "type": "donchian-channel",
+      "category": "indicator",
+      "label": "Donchian Channel",
+      "icon": "BarChartHorizontal",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "upper",
+          "label": "Upper",
+          "dataType": "scalar"
+        },
+        {
+          "id": "middle",
+          "label": "Middle",
+          "dataType": "scalar"
+        },
+        {
+          "id": "lower",
+          "label": "Lower",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 200
+        }
+      }
+    },
+    {
+      "type": "highest-lowest",
+      "category": "indicator",
+      "label": "Highest / Lowest",
+      "icon": "ArrowUpDown",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "highest",
+          "label": "Highest",
+          "dataType": "scalar"
+        },
+        {
+          "id": "lowest",
+          "label": "Lowest",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 14,
+          "min": 2,
+          "max": 500
+        },
+        "source_field": {
+          "type": "select",
+          "default": "high",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low"
+          ]
+        }
+      }
+    },
+    {
+      "type": "linear-regression",
+      "category": "indicator",
+      "label": "LinReg",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "value",
+          "label": "Value",
+          "dataType": "scalar"
+        },
+        {
+          "id": "slope",
+          "label": "Slope",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 5,
+          "max": 200
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low"
+          ]
+        }
+      }
+    },
+    {
+      "type": "standard-deviation",
+      "category": "indicator",
+      "label": "Std Dev",
+      "icon": "Waves",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "source",
+          "label": "Source",
+          "dataType": "ohlcv"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "std_dev",
+          "label": "StdDev",
+          "dataType": "scalar"
+        }
+      ],
+      "params": {
+        "period": {
+          "type": "number",
+          "default": 20,
+          "min": 2,
+          "max": 200
+        },
+        "source_field": {
+          "type": "select",
+          "default": "close",
+          "options": [
+            "close",
+            "open",
+            "high",
+            "low"
+          ]
+        }
+      }
+    },
+    {
+      "type": "consecutive-bars",
+      "category": "condition",
+      "label": "Consecutive Bars",
+      "icon": "ListOrdered",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "trigger",
+          "label": "Trigger",
+          "dataType": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "count",
+          "label": "Count",
+          "dataType": "scalar"
+        },
+        {
+          "id": "reached",
+          "label": "Reached",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "threshold": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 100
+        }
+      }
+    },
+    {
+      "type": "slope",
+      "category": "condition",
+      "label": "Slope",
+      "icon": "TrendingUp",
+      "tier": "core",
+      "inputs": [
+        {
+          "id": "value",
+          "label": "Value",
+          "dataType": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "rising",
+          "label": "Rising",
+          "dataType": "boolean"
+        },
+        {
+          "id": "falling",
+          "label": "Falling",
+          "dataType": "boolean"
+        }
+      ],
+      "params": {
+        "bars": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 50
+        }
+      }
+    }
+  ]
+}

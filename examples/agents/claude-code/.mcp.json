@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "trading-harness": {
+      "command": "harness-mcp",
+      "args": [],
+      "env": {
+        "KVANTS_FORCE_SYNTHETIC": "1"
+      }
+    }
+  }
+}

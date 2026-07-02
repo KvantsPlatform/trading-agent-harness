@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Harness runtime data — anchored to the repo root so packaged data
+# directories (harness_core/catalog/data/, harness_core/engine/events/data/)
+# are NOT ignored.
+/data/
+/harness-data/
+*.duckdb
+*.db
+
+# Env / local config
+.env
+.env.local
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+# Workspace artifacts written by the CLI
+latest_backtest.json
+LATEST_BACKTEST.json
+current_graph.json
+.workspace_init.json

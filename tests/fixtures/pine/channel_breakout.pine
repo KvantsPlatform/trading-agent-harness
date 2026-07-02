@@ -1,0 +1,9 @@
+// @version=6
+strategy("Channel Breakout", overlay=true)
+length = input.int(20, "Channel Length")
+hi = ta.highest(high, length)
+lo = ta.lowest(low, length)
+longCond = ta.crossover(close, hi[1])
+shortCond = ta.crossunder(close, lo[1])
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

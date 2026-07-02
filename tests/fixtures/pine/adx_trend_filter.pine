@@ -1,0 +1,11 @@
+// @version=6
+strategy("ADX Trend Filter", overlay=true)
+adxLen = input.int(14, "ADX Length")
+adxVal = ta.adx(adxLen)
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+trending = adxVal > 25
+longCond = ta.crossover(fast, slow) and trending
+shortCond = ta.crossunder(fast, slow) and trending
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

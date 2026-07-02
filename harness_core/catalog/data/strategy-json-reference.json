@@ -1,0 +1,193 @@
+{
+  "_disclaimer": "STRUCTURAL REFERENCE ONLY — DO NOT COPY THIS AS A STARTING STRATEGY. This file demonstrates the EXACT JSON shape, field names, nesting, and edge handle names the kvants compiler expects. The wiring logic itself is intentionally generic so the LLM doesn't pattern-match it into a real strategy. When the user asks for a real strategy, IGNORE THIS LOGIC and pick parameters, indicators, and structure based on the user's request. Use this file as a reference for SYNTAX ONLY.",
+  "_what_to_learn_from_this": [
+    "Every node has the canonical shape: { id, type, position: {x, y}, data: { params: {...} } }",
+    "params live under data.params — never at the root of the node. The compiler READS only data.params (it will accept root-level params as a fallback but the canonical shape is data.params).",
+    "Every edge has the canonical shape: { id, source, sourceHandle, target, targetHandle }",
+    "Handle names (sourceHandle / targetHandle) MUST match the catalog (node-catalog.json) — see the inputs / outputs lists per node type.",
+    "schema_version: '1.0.0' is required at the graph root.",
+    "Node ids must be unique within the graph.",
+    "Single-purpose node types (price-feed, sizing, stop-loss, take-profit, time-exit, trailing-stop, market-order, limit-order, portfolio-state) accept at most one instance each.",
+    "An input handle accepts at most one source edge — never wire two outputs into the same input."
+  ],
+  "_canonical_node_shape": {
+    "id": "n_example_node_id",
+    "type": "rsi",
+    "position": {"x": 400, "y": 200},
+    "data": {
+      "params": {
+        "period": 14
+      }
+    }
+  },
+  "_canonical_edge_shape": {
+    "id": "e_example_edge_id",
+    "source": "n_upstream_node",
+    "sourceHandle": "ohlcv",
+    "target": "n_downstream_node",
+    "targetHandle": "source"
+  },
+  "_layout_conventions": {
+    "data_layer_x": "0–200 (price-feed, portfolio-state, constant-value)",
+    "indicator_layer_x": "200–600 (sma, ema, rsi, atr, bollinger-bands, macd, stochastic, adx, vwap, obv, volume-sma, realised-volatility, supertrend, signal-strength, formula)",
+    "condition_layer_x": "600–800 (threshold-cross, crossover, compare, range-check, time-filter, cooldown, confirmation)",
+    "logic_layer_x": "800–1000 (and-gate, or-gate, not-gate, majority)",
+    "signal_layer_x": "1000–1200 (entry-long, entry-short, exit-long, exit-short, flip-position)",
+    "sizing_layer_x": "1200–1400 (fixed-percentage, atr-based-sizing, volatility-target, fixed-amount)",
+    "risk_layer_x": "1400–1700 (stop-loss, take-profit, time-exit, trailing-stop, max-drawdown-limit, max-positions, max-exposure)",
+    "execution_layer_x": "1700+ (market-order, limit-order)",
+    "auto_layout_note": "The platform auto-lays out positions when applying — don't agonise over exact x/y values."
+  },
+  "schema_version": "1.0.0",
+  "nodes": [
+    {
+      "id": "n_price_feed",
+      "type": "price-feed",
+      "position": {"x": 0, "y": 200},
+      "data": {
+        "params": {
+          "asset": "BTC/USDT:USDT",
+          "timeframe": "1h",
+          "exchange": "binance"
+        }
+      }
+    },
+    {
+      "id": "n_portfolio",
+      "type": "portfolio-state",
+      "position": {"x": 0, "y": 600},
+      "data": {"params": {}}
+    },
+    {
+      "id": "n_rsi",
+      "type": "rsi",
+      "position": {"x": 300, "y": 100},
+      "data": {"params": {"period": 14}}
+    },
+    {
+      "id": "n_ema_fast",
+      "type": "ema",
+      "position": {"x": 300, "y": 250},
+      "data": {"params": {"period": 12}}
+    },
+    {
+      "id": "n_ema_slow",
+      "type": "ema",
+      "position": {"x": 300, "y": 350},
+      "data": {"params": {"period": 26}}
+    },
+    {
+      "id": "n_atr",
+      "type": "atr",
+      "position": {"x": 300, "y": 450},
+      "data": {"params": {"period": 14}}
+    },
+    {
+      "id": "n_bb",
+      "type": "bollinger-bands",
+      "position": {"x": 300, "y": 550},
+      "data": {"params": {"period": 20, "std_dev": 2.0}}
+    },
+    {
+      "id": "n_rsi_oversold",
+      "type": "threshold-cross",
+      "position": {"x": 700, "y": 100},
+      "data": {
+        "params": {"level": 30, "direction": "crosses_above"}
+      }
+    },
+    {
+      "id": "n_ema_cross",
+      "type": "crossover",
+      "position": {"x": 700, "y": 300},
+      "data": {"params": {"type": "cross_above"}}
+    },
+    {
+      "id": "n_bb_width_ok",
+      "type": "range-check",
+      "position": {"x": 700, "y": 550},
+      "data": {"params": {"min_value": 0.02, "max_value": 0.08}}
+    },
+    {
+      "id": "n_and",
+      "type": "and-gate",
+      "position": {"x": 900, "y": 250},
+      "data": {"params": {}}
+    },
+    {
+      "id": "n_entry_long",
+      "type": "entry-long",
+      "position": {"x": 1100, "y": 250},
+      "data": {"params": {}}
+    },
+    {
+      "id": "n_sizing",
+      "type": "fixed-percentage",
+      "position": {"x": 1300, "y": 400},
+      "data": {"params": {"size_pct": 2, "leverage": 1}}
+    },
+    {
+      "id": "n_stop_loss",
+      "type": "stop-loss",
+      "position": {"x": 1500, "y": 400},
+      "data": {
+        "params": {"type": "atr_based", "atr_multiplier": 2.0, "distance": 3}
+      }
+    },
+    {
+      "id": "n_take_profit",
+      "type": "take-profit",
+      "position": {"x": 1600, "y": 400},
+      "data": {
+        "params": {"type": "r_multiple", "r_multiple": 2.0, "distance": 6}
+      }
+    },
+    {
+      "id": "n_max_dd",
+      "type": "max-drawdown-limit",
+      "position": {"x": 1500, "y": 600},
+      "data": {"params": {"max_dd_pct": 15, "action": "halt_new_trades"}}
+    },
+    {
+      "id": "n_max_exposure",
+      "type": "max-exposure",
+      "position": {"x": 1600, "y": 600},
+      "data": {"params": {"max_gross_pct": 100}}
+    },
+    {
+      "id": "n_exec",
+      "type": "market-order",
+      "position": {"x": 1800, "y": 400},
+      "data": {"params": {"slippage_bps": 5}}
+    }
+  ],
+  "edges": [
+    {"id": "e1", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_rsi", "targetHandle": "source"},
+    {"id": "e2", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_ema_fast", "targetHandle": "source"},
+    {"id": "e3", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_ema_slow", "targetHandle": "source"},
+    {"id": "e4", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_atr", "targetHandle": "source"},
+    {"id": "e5", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_bb", "targetHandle": "source"},
+
+    {"id": "e6", "source": "n_rsi", "sourceHandle": "rsi", "target": "n_rsi_oversold", "targetHandle": "value"},
+    {"id": "e7", "source": "n_ema_fast", "sourceHandle": "ema", "target": "n_ema_cross", "targetHandle": "fast"},
+    {"id": "e8", "source": "n_ema_slow", "sourceHandle": "ema", "target": "n_ema_cross", "targetHandle": "slow"},
+    {"id": "e9", "source": "n_bb", "sourceHandle": "width", "target": "n_bb_width_ok", "targetHandle": "value"},
+
+    {"id": "e10", "source": "n_rsi_oversold", "sourceHandle": "signal", "target": "n_and", "targetHandle": "a"},
+    {"id": "e11", "source": "n_ema_cross", "sourceHandle": "signal", "target": "n_and", "targetHandle": "b"},
+    {"id": "e12", "source": "n_bb_width_ok", "sourceHandle": "in_range", "target": "n_and", "targetHandle": "c"},
+
+    {"id": "e13", "source": "n_and", "sourceHandle": "result", "target": "n_entry_long", "targetHandle": "trigger"},
+    {"id": "e14", "source": "n_entry_long", "sourceHandle": "signal", "target": "n_sizing", "targetHandle": "signal"},
+    {"id": "e15", "source": "n_portfolio", "sourceHandle": "portfolio", "target": "n_sizing", "targetHandle": "portfolio"},
+
+    {"id": "e16", "source": "n_sizing", "sourceHandle": "order", "target": "n_stop_loss", "targetHandle": "order"},
+    {"id": "e17", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_stop_loss", "targetHandle": "price"},
+    {"id": "e18", "source": "n_stop_loss", "sourceHandle": "guarded", "target": "n_take_profit", "targetHandle": "order"},
+    {"id": "e19", "source": "n_price_feed", "sourceHandle": "ohlcv", "target": "n_take_profit", "targetHandle": "price"},
+    {"id": "e20", "source": "n_take_profit", "sourceHandle": "guarded", "target": "n_exec", "targetHandle": "order"},
+
+    {"id": "e21", "source": "n_portfolio", "sourceHandle": "portfolio", "target": "n_max_dd", "targetHandle": "portfolio"},
+    {"id": "e22", "source": "n_portfolio", "sourceHandle": "portfolio", "target": "n_max_exposure", "targetHandle": "portfolio"}
+  ]
+}

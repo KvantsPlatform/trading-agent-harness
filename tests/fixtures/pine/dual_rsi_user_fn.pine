@@ -1,0 +1,11 @@
+// @version=6
+strategy("Dual RSI With Custom Fn", overlay=false)
+zigzag(x) =>
+    x - ta.sma(x, 5)
+rsiFast = ta.rsi(close, 7)
+rsiSlow = ta.rsi(close, 21)
+zz = zigzag(close)
+longCond = ta.crossover(rsiFast, rsiSlow) and zz > 0
+shortCond = ta.crossunder(rsiFast, rsiSlow) and zz < 0
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

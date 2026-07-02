@@ -1,0 +1,10 @@
+// @version=6
+strategy("SMA Crossover", overlay=true)
+fastLen = input.int(10, "Fast Length", minval=2, maxval=50)
+slowLen = input.int(30, "Slow Length", minval=10, maxval=200)
+fastMa = ta.sma(close, fastLen)
+slowMa = ta.sma(close, slowLen)
+longCond = ta.crossover(fastMa, slowMa)
+shortCond = ta.crossunder(fastMa, slowMa)
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

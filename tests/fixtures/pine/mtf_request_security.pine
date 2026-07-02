@@ -1,0 +1,6 @@
+// @version=6
+strategy("MTF Confirmation", overlay=true)
+htfClose = request.security(syminfo.tickerid, "4h", close)
+fast = ta.sma(close, 10)
+trigger = ta.crossover(close, fast) and close > htfClose
+strategy.entry("L", strategy.long, when=trigger)

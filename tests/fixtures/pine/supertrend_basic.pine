@@ -1,0 +1,9 @@
+// @version=6
+strategy("Supertrend Basic", overlay=true)
+atrLen = input.int(10, "ATR Length")
+factor = input.float(3.0, "Factor")
+direction = ta.supertrend(factor, atrLen)
+longCond = direction > 0
+shortCond = direction < 0
+strategy.entry("L", strategy.long, when=longCond)
+strategy.entry("S", strategy.short, when=shortCond)

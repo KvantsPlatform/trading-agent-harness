@@ -1,0 +1,8 @@
+// @version=6
+strategy("User Defined Smoothing", overlay=true)
+mySmooth(x, n) =>
+    ta.ema(x, n)
+hlc3val = (high + low + close) / 3
+sm = mySmooth(hlc3val, 14)
+trigger = ta.crossover(close, sm)
+strategy.entry("L", strategy.long, when=trigger)
